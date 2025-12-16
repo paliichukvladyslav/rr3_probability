@@ -4,31 +4,52 @@ def inputDistribution():
     print("Введіть значення X через пробіл:")
     X = list(map(float, input().split()))
 
-
-
-    print("Введіть відповідні ймовірності P через пробіл:")
-    rawP = input().split()
+    print("Введіть значення Y через пробіл:")
+    Y = list(map(float, input().split()))
 
     P = []
-    inferredIndex = None
+    unknown_pos = None
+    total = 0.0
 
-    for i, token in enumerate(rawP):
-        if token.lower() == "p":
-            inferredIndex = i
-            P.append(None)
-        else:
-            P.append(float(token))
+    print("Введіть матрицю ймовірностей (рядки відповідають X):")
+    print("Одне значення може бути p")
 
-    if inferredIndex is not None:
-        inferred = findInferredP(P)
-        P[inferredIndex] = inferred
+    for i in range(len(X)):
+        print(f"Рядок для X = {X[i]}:")
+        row_tokens = input().split()
+
+        if len(row_tokens) != len(Y):
+            raise ValueError("Кількість елементів у рядку не дорівнює кількості Y.")
+
+        row = []
+        for j in range(len(Y)):
+            token = row_tokens[j]
+            if token.lower() == "p":
+                if unknown_pos is not None:
+                    raise ValueError("Допускається лише одне невідоме p.")
+                unknown_pos = (i, j)
+                row.append(None)
+            else:
+                value = float(token)
+                if value < 0:
+                    raise ValueError("Ймовірності не можуть бути від’ємними.")
+                total += value
+                row.append(value)
+
+        P.append(row)
+
+    if unknown_pos is not None:
+        inferred = 1 - total
+        if inferred < 0:
+            raise ValueError("Обчислене p є від’ємним.")
+        i, j = unknown_pos
+        P[i][j] = inferred
         print(f"Невідоме p = {inferred}")
+        total += inferred
 
-    if len(X) != len(P):
-      raise ValueError("К-сть значень X і P повинна збігатися.")
+    if abs(total - 1) > 0.001:
+        raise ValueError(f"Сума ймовірностей = {total}, а повинна дорівнювати 1.")
 
-    total_p = sum(P)
-    if abs(total_p - 1) > 1:
-        raise ValueError(f"Сума ймовірностей дорівнює {total_p}, а повинна дорівнювати 1.")
+    return X, Y, P
 
-    return X, P
+
