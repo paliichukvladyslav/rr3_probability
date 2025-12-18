@@ -2,41 +2,31 @@ from distrib.polygon import plotPolygonShow, plotPolygonSave
 from distrib.cdf import computeCdf, plotCdfShow, plotCdfSave
 from distrib.stats import computeCharacteristics
 
-def menu(X, P):
+def menu(X, Y, P):
     while True:
         print("\nМеню:")
-        print("[1] Показати ряд розподілу")
-        print("[2] Побудувати багатокутник розподілу")
-        print("[3] Зберегти багатокутник у файл")
-        print("[4] Побудувати графік F(x)")
-        print("[5] Зберегти графік F(x) у файл")
-        print("[6] Обчислити M, D, σ, Mo")
+        print("[1] Показати значення X")
+        print("[2] Показати значення Y")
+        print("[3] Показати матрицю розподілу P(X,Y)")
         print("[0] Вийти")
 
         choice = input("Ваш вибір: ")
 
         if choice == "1":
             print("X =", X)
-            print("P =", P)
+
         elif choice == "2":
-            plotPolygonShow(X, P)
+            print("Y =", Y)
+
         elif choice == "3":
-            plotPolygonSave(X, P)
-        elif choice == "4":
-            F = computeCdf(P)
-            plotCdfShow(X, F)
-        elif choice == "5":
-            F = computeCdf(P)
-            plotCdfSave(X, F)
-        elif choice == "6":
-            M, D, sigma, modes = computeCharacteristics(X, P)
-            print(f"M = {M}")
-            print(f"D = {D}")
-            print(f"σ = {sigma}")
-            print(f"Мода(и): {modes}")
+            print("Матриця P(X,Y):")
+            for i, row in enumerate(P):
+                print(f"X = {X[i]} : {row}")
+
         elif choice == "0":
-            print("Завершення роботи...")
+            print("Завершення роботи.")
             break
 
         else:
             print("Невірний вибір. Спробуйте ще раз.")
+

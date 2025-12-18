@@ -2,8 +2,8 @@ from distrib.input import inputDistribution
 from utils.menu import menu
 
 def main():
-    X, P = inputDistribution()
-    menu(X, P)
+    X, Y, P = inputDistribution()
+    menu(X, Y, P)
 
 if __name__ == "__main__":
     main()
