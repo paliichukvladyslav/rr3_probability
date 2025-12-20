@@ -13,3 +13,4 @@ def computeCharacteristics(X, P):
 
     return M, D, sigma, modes
 
+

@@ -10,6 +10,7 @@ def menu(X, Y, P):
         print("[2] Показати значення Y")
         print("[3] Показати матрицю розподілу P(X,Y)")
         print("[4] Безумовні розподіли X та Y")
+        print("[5] Числові характеристики X та Y")
         print("[0] Вийти")
 
         choice = input("Ваш вибір: ")
@@ -36,6 +37,23 @@ def menu(X, Y, P):
             print("P(Y):")
             for j in range(len(Y)):
                 print(f"P(Y={Y[j]}) = {PY[j]}")
+
+        elif choice == "5":
+            PX = marginalX(P)
+            PY = marginalY(P)
+            MX, DX, sigmaX, _ = computeCharacteristics(X, PX)
+            MY, DY, sigmaY, _ = computeCharacteristics(Y, PY)
+
+            print("Для X:")
+            print(f"M(X) = {MX}")
+            print(f"D(X) = {DX}")
+            print(f"σ(X) = {sigmaX}")
+
+            print("\nДля Y:")
+            print(f"M(Y) = {MY}")
+            print(f"D(Y) = {DY}")
+            print(f"σ(Y) = {sigmaY}")
+
 
         elif choice == "0":
             print("Завершення роботи.")
