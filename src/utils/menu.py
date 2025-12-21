@@ -2,6 +2,7 @@ from distrib.polygon import plotPolygonShow, plotPolygonSave
 from distrib.cdf import computeCdf, plotCdfShow, plotCdfSave
 from distrib.stats import computeCharacteristics
 from distrib.marginals import marginalX, marginalY
+from distrib.correlation import covariance, correlation
 
 def menu(X, Y, P):
     while True:
@@ -11,6 +12,7 @@ def menu(X, Y, P):
         print("[3] Показати матрицю розподілу P(X,Y)")
         print("[4] Безумовні розподіли X та Y")
         print("[5] Числові характеристики X та Y")
+        print("[6] Ковариація та кореляція X і Y")
         print("[0] Вийти")
 
         choice = input("Ваш вибір: ")
@@ -25,7 +27,7 @@ def menu(X, Y, P):
             print("Матриця P(X,Y):")
             for i, row in enumerate(P):
                 print(f"X = {X[i]} : {row}")
-        
+
         elif choice == "4":
             PX = marginalX(P)
             PY = marginalY(P)
@@ -54,6 +56,36 @@ def menu(X, Y, P):
             print(f"D(Y) = {DY}")
             print(f"σ(Y) = {sigmaY}")
 
+        elif choice == "6":
+            PX = marginalX(P)
+            PY = marginalY(P)
+
+            MX, DX, sigmaX, _ = computeCharacteristics(X, PX)
+            MY, DY, sigmaY, _ = computeCharacteristics(Y, PY)
+
+            KXY = covariance(X, Y, P, MX, MY)
+            rXY = correlation(KXY, sigmaX, sigmaY)
+
+            print(f"K_XY = {KXY}")
+            print(f"r_XY = {rXY}")
+
+            if rXY > 0:
+                corr_type = "пряма"
+            elif rXY < 0:
+                corr_type = "обернена"
+            else:
+                corr_type = "відсутня"
+
+            abs_r = abs(rXY)
+            if abs_r < 0.3:
+                strength = "слабка"
+            elif abs_r < 0.7:
+                strength = "середня"
+            else:
+                strength = "тісна"
+
+            print(f"Тип кореляції: {corr_type}")
+            print(f"Тіснота зв’язку: {strength}")
 
         elif choice == "0":
             print("Завершення роботи.")
