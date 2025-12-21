@@ -3,6 +3,8 @@ from distrib.cdf import computeCdf, plotCdfShow, plotCdfSave
 from distrib.stats import computeCharacteristics
 from distrib.marginals import marginalX, marginalY
 from distrib.correlation import covariance, correlation
+from distrib.conditional import conditionalXgivenY
+
 
 def menu(X, Y, P):
     while True:
@@ -86,6 +88,28 @@ def menu(X, Y, P):
 
             print(f"Тип кореляції: {corr_type}")
             print(f"Тіснота зв’язку: {strength}")
+
+        elif choice == "7":
+            pY = marginalY(P)
+
+            print("Доступні значення Y:")
+            print(Y)
+
+            try:
+                yValue = float(input("Введіть значення Y для умови: "))
+                j = Y.index(yValue)
+            except ValueError:
+                print("Такого значення Y не існує")
+                continue
+
+            pXgivenY = conditionalXgivenY(X, P, pY, j)
+            mXgivenY = sum(X[i] * pXgivenY[i] for i in range(len(X)))
+
+            print(f"\nУмовний розподіл X | Y = {yValue}:")
+            for i in range(len(X)):
+                print(f"P(X = {X[i]} | Y = {yValue}) = {pXgivenY[i]}")
+
+            print(f"\nM(X | Y = {yValue}) = {mXgivenY}")
 
         elif choice == "0":
             print("Завершення роботи.")
