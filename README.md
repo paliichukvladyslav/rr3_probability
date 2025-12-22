@@ -31,4 +31,8 @@ python -m venv venv
 ```pip install -r requirements.txt```
 ### 4. Запустити програму
 ```python src/main.py```
+
+Починаючи з rr3_probability також наявний тестовий режим для варіанту 14, щоб не вводити щоразу знову:
+```python src/main.py --test```
+
 # Приємного використання!
