@@ -4,7 +4,7 @@ from distrib.stats import computeCharacteristics
 from distrib.marginals import marginalX, marginalY
 from distrib.correlation import covariance, correlation
 from distrib.conditional import conditionalXgivenY
-
+from distrib.regression import regressionXonY
 
 def menu(X, Y, P):
     while True:
@@ -15,6 +15,8 @@ def menu(X, Y, P):
         print("[4] Безумовні розподіли X та Y")
         print("[5] Числові характеристики X та Y")
         print("[6] Ковариація та кореляція X і Y")
+        print("[7] Умовний розподіл X | Y та M(X|Y)")
+        print("[8] Лінія регресії X від Y")
         print("[0] Вийти")
 
         choice = input("Ваш вибір: ")
@@ -110,6 +112,19 @@ def menu(X, Y, P):
                 print(f"P(X = {X[i]} | Y = {yValue}) = {pXgivenY[i]}")
 
             print(f"\nM(X | Y = {yValue}) = {mXgivenY}")
+
+        elif choice == "8":
+            pX = marginalX(P)
+            pY = marginalY(P)
+
+            mX, _, _, _ = computeCharacteristics(X, pX)
+            mY, dY, _, _ = computeCharacteristics(Y, pY)
+
+            kXY = covariance(X, Y, P, mX, mY)
+            a, b = regressionXonY(mX, mY, kXY, dY)
+
+            print("Лінія регресії X по Y:")
+            print(f"X = {a} * Y + {b}")
 
         elif choice == "0":
             print("Завершення роботи.")
